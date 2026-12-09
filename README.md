@@ -22,7 +22,7 @@ agent ships in both **Claude Code** and **Codex** form.
 
 - Claude Code, Codex, or both.
 - macOS or Linux with `git` and `bash`, for `install.sh`.
-- For the `real-user` and `acceptance-tester` agents: the Playwright plugin on Claude;
+- For the `real-user`, `acceptance-tester`, and `responsive-checker` agents: the Playwright plugin on Claude;
   Node (`npx`) on Codex, which runs the Playwright MCP server.
 - For the `web-vitals` skill: Chrome and Node 22.19 or newer.
 - [rtk](https://github.com/rtk-ai/rtk), only if you merge the shell hook from `claude/settings.json`.
@@ -189,8 +189,9 @@ the model; "you are a senior architect" barely does.
 | `real-user` | Walks through your running app as a persona and reports usability friction. It only reports and never edits code. |
 | `product-manager` | Knows the project's requirements and value from `docs/` (superpowers specs and plans). Decides what to build, checks work against requirements, and writes acceptance criteria. Read-only. |
 | `acceptance-tester` | Checks your running app against a list of acceptance criteria through the UI and returns pass/fail per criterion with evidence. It only reports and never edits code. |
+| `responsive-checker` | Checks your web app, mobile web (Playwright and Safari in the iOS Simulator), and iOS app if present across screen sizes, and reports layout defects with screenshots. It only reports and never edits code. |
 
-`real-user` and `acceptance-tester` need a browser tool. On Claude, that is the Playwright plugin. On Codex,
+`real-user`, `acceptance-tester`, and `responsive-checker` need a browser tool. On Claude, that is the Playwright plugin. On Codex,
 it is the `playwright` MCP server in `codex/config.toml`, which is the official
 `@playwright/mcp` with a pinned version, runs locally over stdio, and uses an
 isolated browser profile.
