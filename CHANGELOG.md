@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add the `responsive-checker` agent: checks web, mobile web (Playwright and Safari in the iOS Simulator), and the iOS app if present across screen sizes, and reports layout defects with screenshots.
+
 ## v0.2.0 - 2026-11-16
 
 - Add the `cto-gone-fishing` skill and a demo briefing of the installer.
