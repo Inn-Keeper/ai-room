@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add the `review-gate` skill: picks a risk tier for a finished change, runs the matching checks, and reports whether it is complete. A project's `REVIEW.md` can add to it.
 - Add the `responsive-checker` agent: checks web, mobile web (Playwright and Safari in the iOS Simulator), and the iOS app if present across screen sizes, and reports layout defects with screenshots.
 
 ## v0.2.0 - 2026-11-16

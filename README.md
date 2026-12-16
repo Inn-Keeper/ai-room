@@ -157,6 +157,7 @@ curl -fsSL --create-dirs -o .codex/agents/real-user.toml \
 | `cto-gone-fishing` | One-page visual briefing on a module or feature: where it sits, main flow, business rules with sources, where to start |
 | `x-ray` | Correctness-focused code review of a diff or PR |
 | `scrutinize` | Code quality review: structure, complexity, coupling, testability |
+| `review-gate` | Pick a risk tier for a finished change, run the matching checks, and report whether it is complete |
 | `get-styled` | CSS architecture, responsive, and cross-browser audit |
 | `design-final-touches` | Final visual and accessibility polish before release |
 | `evaluate-product` | Product review of user journeys, flow, and feel |

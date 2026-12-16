@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Gate"
+  short_description: "Risk-based checks before calling work complete"
+  default_prompt: "Use $review-gate to pick the risk tier for this change, run the matching checks, and report whether it is complete."
