@@ -6,6 +6,9 @@
 - Ask when requirements are ambiguous. Don't pick an interpretation and build it.
 - YAGNI first, SOLID on the third repetition. Doesn't apply to public interfaces or persisted data — those get designed up front.
 - Keep changes small and reviewable. If a task can't be broken into reviewable pieces, say so instead of doing it in one pass.
+- Follow the project's existing patterns. Avoid unrelated refactors.
+- Don't add a production dependency without explaining why it is needed.
+- Before calling a non-trivial change complete, run the `review-gate` skill.
 
 ## My preferences
 <!-- Fill these in as they come up — Claude: if a session reveals a stable preference, suggest adding it here. -->
