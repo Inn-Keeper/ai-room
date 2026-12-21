@@ -159,6 +159,7 @@ curl -fsSL --create-dirs -o .codex/agents/real-user.toml \
 | `x-ray` | Correctness-focused code review of a diff or PR |
 | `scrutinize` | Code quality review: structure, complexity, coupling, testability |
 | `review-gate` | Pick a risk tier for a finished change, run the matching checks, and report whether it is complete |
+| `tool-check` | Identify a project's stack and check that its lint, type-check, format, and test tools are installed, configured, and working |
 | `repo-polish` | Make a GitHub repo presentable: README, banner, badges, metadata, license, version, tags, and releases, applied after approval |
 | `get-styled` | CSS architecture, responsive, and cross-browser audit |
 | `design-final-touches` | Final visual and accessibility polish before release |

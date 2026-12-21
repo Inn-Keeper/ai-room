@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tool Check"
+  short_description: "Verify lint, type, format, and test tooling"
+  default_prompt: "Use $tool-check to identify this project's stack and report whether its lint, type-check, format, and test tools work."
