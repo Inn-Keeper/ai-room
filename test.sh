@@ -62,7 +62,9 @@ for a in agents/*/; do
   n="$(basename "$a")"
   [ -L "$tmp/home/.claude/agents/$n.md" ] || fail "global install: Claude agent $n"
   role="$tmp/home/.codex/agents/$n.toml"
-  [ ! -L "$role" ] && cmp -s "$a$n.toml" "$role" || fail "global install: Codex agent $n must be a copy"
+  if [ -L "$role" ] || ! cmp -s "$a$n.toml" "$role"; then
+    fail "global install: Codex agent $n must be a copy"
+  fi
 done
 [ -L "$tmp/home/.claude/CLAUDE.md" ] || fail "global install: CLAUDE.md not linked"
 grep -rqx mine "$tmp/home/.ai-room-backups" || fail "global install: existing CLAUDE.md was not backed up"
