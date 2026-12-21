@@ -69,9 +69,9 @@ git clone https://github.com/Inn-Keeper/ai-room ~/projects/ai-room
 ~/projects/ai-room/install.sh
 ```
 
-This symlinks every skill and agent into `~/.claude` (Claude) and into
-`~/.agents/skills` and `~/.codex/agents` (Codex), so editing a file in the repo
-updates both tools.
+This links Claude skills and agents under `~/.claude` and Codex skills under
+`~/.agents/skills`. It copies agent TOML files into `~/.codex/agents` because
+Codex can reject symlinked agents at launch. Rerun the installer to replace old links.
 
 It also replaces your global `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` with
 the ones in this repo. Any file the installer would replace is moved to
@@ -101,10 +101,11 @@ collaborators and CI get them too. To update, `git pull` in `~/projects/ai-room`
 
 ## Update and uninstall
 
-- **Update, machine-wide:** `git -C ~/projects/ai-room pull`. The symlinks pick up
-  edits immediately; rerun `install.sh` only when a skill or agent was added.
+- **Update, machine-wide:** `git -C ~/projects/ai-room pull`. Rerun `install.sh`
+  when a Codex agent changes or any skill or agent is added.
 - **Update, single project:** pull, then rerun `install.sh --project .` and commit the result.
-- **Uninstall, machine-wide:** remove the symlinks that point into the clone, then
+- **Uninstall, machine-wide:** remove the links into the clone and the copied
+  ai-room agent files in `~/.codex/agents`, then
   copy back anything you want from `~/.ai-room-backups/<timestamp>/`, which mirrors
   the original paths.
 

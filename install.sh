@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Usage:
-#   ./install.sh                         symlink everything into ~/.claude, ~/.agents and ~/.codex
+#   ./install.sh                         copy Codex agents and link the remaining files
 #   ./install.sh --project DIR [NAME...] copy skills/agents (all, or only NAMEs) into a project
 # Anything already at a target path is moved to ~/.ai-room-backups/<timestamp>/, never deleted.
 set -euo pipefail
@@ -30,7 +30,8 @@ install_global() {
   for a in "$ROOT"/agents/*/; do
     n="$(basename "$a")"
     link "$a$n.md" "$HOME/.claude/agents/$n.md"
-    link "$a$n.toml" "$HOME/.codex/agents/$n.toml"
+    # Codex can discover linked roles but reject them at launch.
+    copy "$a$n.toml" "$HOME/.codex/agents/$n.toml"
   done
   link "$ROOT/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
   link "$ROOT/claude/RTK.md" "$HOME/.claude/RTK.md"

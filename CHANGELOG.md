@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Copy Codex agent files during machine-wide installs to prevent launch failures with symlinks.
+
 - Add the `review-gate` skill: picks a risk tier for a finished change, runs the matching checks, and reports whether it is complete. A project's `REVIEW.md` can add to it.
 - The global instructions for Claude and Codex now share the same working and security rules, with new ones on existing patterns, production dependencies, and running `review-gate`.
 - Add the `responsive-checker` agent: checks web, mobile web (Playwright and Safari in the iOS Simulator), and the iOS app if present across screen sizes, and reports layout defects with screenshots.

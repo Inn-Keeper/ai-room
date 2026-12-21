@@ -47,6 +47,12 @@ if "$BASH" ./install.sh --project "$tmp" no-such-name >/dev/null 2>&1; then fail
 
 # machine-wide install into a fake home: symlinks, and an existing file is backed up
 mkdir -p "$tmp/home/.claude"; echo mine > "$tmp/home/.claude/CLAUDE.md"
+# Simulate a previous installation with linked Codex roles.
+mkdir -p "$tmp/home/.codex/agents"
+for a in agents/*/; do
+  n="$(basename "$a")"
+  ln -s "$PWD/$a$n.toml" "$tmp/home/.codex/agents/$n.toml"
+done
 HOME="$tmp/home" "$BASH" ./install.sh >/dev/null
 for s in skills/*/; do
   n="$(basename "$s")"
@@ -54,7 +60,9 @@ for s in skills/*/; do
 done
 for a in agents/*/; do
   n="$(basename "$a")"
-  [ -L "$tmp/home/.claude/agents/$n.md" ] && [ -L "$tmp/home/.codex/agents/$n.toml" ] || fail "global install: agent $n"
+  [ -L "$tmp/home/.claude/agents/$n.md" ] || fail "global install: Claude agent $n"
+  role="$tmp/home/.codex/agents/$n.toml"
+  [ ! -L "$role" ] && cmp -s "$a$n.toml" "$role" || fail "global install: Codex agent $n must be a copy"
 done
 [ -L "$tmp/home/.claude/CLAUDE.md" ] || fail "global install: CLAUDE.md not linked"
 grep -rqx mine "$tmp/home/.ai-room-backups" || fail "global install: existing CLAUDE.md was not backed up"
