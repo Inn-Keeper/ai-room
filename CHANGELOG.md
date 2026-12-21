@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the `repo-polish` skill: audits a GitHub repo's README, banner, badges, metadata, license, version, and releases, then applies the fixes you approve.
+
 ## v0.3.0 - 2026-12-21
 
 - Copy Codex agent files during machine-wide installs to prevent launch failures with symlinks.

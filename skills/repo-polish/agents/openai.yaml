@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repo Polish"
+  short_description: "Make a GitHub repo presentable and consistent"
+  default_prompt: "Use $repo-polish to audit this repository's README, badges, banner, metadata, versioning, and releases, then propose fixes for my approval."
