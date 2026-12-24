@@ -4,6 +4,7 @@
 
 - Add the `tool-check` skill: identifies a project's stack and reports whether its lint, type-check, format, and test tools are installed, configured, and working. Report only.
 - Add the `repo-polish` skill: audits a GitHub repo's README, banner, badges, metadata, license, version, and releases, then applies the fixes you approve.
+- `review-gate` now runs its checks in a set order, stops early when the change breaks a required check, runs UI-driving checks one at a time, and calls `responsive-checker` for layout changes.
 
 ## v0.3.0 - 2026-12-21
 

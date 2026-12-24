@@ -40,7 +40,15 @@ The diff, not judgment, forces High risk when it touches:
 
 ### 2. Run the triggered checks
 
-Run each only when the diff matches.
+Run each only when the diff matches, in this order:
+
+1. The project's required check commands (step 3). If any fail because of this change,
+   stop and report Not complete. If a failure predates the change, record the evidence and
+   continue; the verdict is still Not complete.
+2. Checks that don't drive the UI. Those that only read, such as `product-manager` and
+   the `x-ray` review (step 4), can run in parallel.
+3. Anything that drives the UI, manual checks included, one at a time because they may share a browser:
+   `acceptance-tester`, `real-user`, `responsive-checker`, then `a11y` on a running app.
 
 - **Security** (auth, access rules, storage, secrets): run a security review. Test access rules as a different user.
 - **Saved data**: load data saved by the previous version in a test. Confirm every client opens it without loss.
@@ -48,7 +56,10 @@ Run each only when the diff matches.
 - **Cross-platform** (shared logic): check the result on every platform that uses it.
 - **Dependency**: inspect the lockfile diff, maintainer, release age, install scripts, and known advisories. State why a new production dependency is needed.
 - **Accessibility** (new or materially changed UI): run `a11y`. For smaller UI changes, check the affected keyboard use, focus, labels, and contrast.
-- **User flow** (new or materially changed): give `real-user` a goal, a starting point, and safe test data. Check any acceptance criteria with `acceptance-tester`.
+- **User flow** (new or materially changed): give `real-user` a goal, a starting point, and safe test data.
+  Check any acceptance criteria with `acceptance-tester`, using the list agreed in the plan
+  (in this conversation or a saved file), or the ticket's criteria if there is no plan.
+- **Layout** (new screens, or changed layout or responsive styles): run `responsive-checker` on the affected screens.
 - **Documented requirements**: check for omissions and scope creep with `product-manager`.
 
 If a named tool is unavailable, do the equivalent check by hand and say so.
