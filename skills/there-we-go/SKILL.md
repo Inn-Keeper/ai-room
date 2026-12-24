@@ -25,7 +25,9 @@ explicitly waives the analysis.
 In your own words:
 
 - **What is asked:** one or two precise sentences.
-- **Acceptance criteria:** explicit if stated; otherwise inferred and marked *(inferred)*.
+- **Acceptance criteria:** explicit if stated. Otherwise, if `docs/` has specs, ask the
+  `product-manager` agent for them. If there are no specs, they don't cover the ticket, or the
+  agent is unavailable, infer the criteria and mark them *(inferred)*.
 - **Out of scope:** anything the ticket hints at but does not ask for. List it, then ignore it.
 
 If the ticket is too vague to plan safely, say what is missing and ask. Do not proceed.
@@ -51,6 +53,9 @@ Step 1: <title>
   What:  <specific change>
 ```
 
+Include the acceptance criteria as a numbered list. If the plan is saved to a file, save
+them with it, so `review-gate` can pass the same list to `acceptance-tester`.
+
 End with: **"Does this look right? I'll start once you confirm."**
 Write no code until the user agrees.
 
@@ -70,7 +75,7 @@ If nothing can be run, say so.
 
 ## Report
 
-Finish with: files changed, verification result, and "All steps complete."
+Finish with: files changed, verification result, the agreed acceptance criteria, and "All steps complete."
 
 ## Rules
 
