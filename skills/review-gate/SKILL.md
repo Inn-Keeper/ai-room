@@ -48,7 +48,7 @@ Run each only when the diff matches, in this order:
 2. Checks that don't drive the UI. Those that only read, such as `product-manager` and
    the `x-ray` review (step 4), can run in parallel.
 3. Anything that drives the UI, manual checks included, one at a time because they may share a browser:
-   `acceptance-tester`, `real-user`, `responsive-checker`, then `a11y` on a running app.
+   `acceptance-tester`, `real-user`, `responsive-checker`, `harmony-checker`, then `a11y` on a running app.
 
 - **Security** (auth, access rules, storage, secrets): run a security review. Test access rules as a different user.
 - **Saved data**: load data saved by the previous version in a test. Confirm every client opens it without loss.
@@ -60,6 +60,7 @@ Run each only when the diff matches, in this order:
   Check any acceptance criteria with `acceptance-tester`, using the list agreed in the plan
   (in this conversation or a saved file), or the ticket's criteria if there is no plan.
 - **Layout** (new screens, or changed layout or responsive styles): run `responsive-checker` on the affected screens.
+- **Visual harmony** (new screens, or a visible restyle): run `harmony-checker` on the affected screens.
 - **Documented requirements**: check for omissions and scope creep with `product-manager`.
 
 If a named tool is unavailable, do the equivalent check by hand and say so.

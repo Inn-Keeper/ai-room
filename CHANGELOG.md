@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add the `harmony-checker` agent: measures alignment, symmetry, spacing, and visual consistency in a running web or iOS UI, compares it with a mockup if given, and reports deviations. `review-gate` calls it for new or restyled screens. Report only.
 - Add the `tool-check` skill: identifies a project's stack and reports whether its lint, type-check, format, and test tools are installed, configured, and working. Report only.
 - Add the `repo-polish` skill: audits a GitHub repo's README, banner, badges, metadata, license, version, and releases, then applies the fixes you approve.
 - `review-gate` now runs its checks in a set order, stops early when the change breaks a required check, runs UI-driving checks one at a time, and calls `responsive-checker` for layout changes.
