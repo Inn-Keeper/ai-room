@@ -194,12 +194,13 @@ the model; "you are a senior architect" barely does.
 | `product-manager` | Knows the project's requirements and value from `docs/` (superpowers specs and plans). Decides what to build, checks work against requirements, and writes acceptance criteria. Read-only. |
 | `acceptance-tester` | Checks your running app against a list of acceptance criteria through the UI and returns pass/fail per criterion with evidence. It only reports and never edits code. |
 | `responsive-checker` | Checks your web app, mobile web (Playwright and Safari in the iOS Simulator), and iOS app if present across screen sizes, and reports layout defects with screenshots. It only reports and never edits code. |
-| `harmony-checker` | Measures alignment, symmetry, spacing, and consistency in your running web or iOS UI, against its own scale or a mockup, and reports pixel-level deviations plus labeled judgments on balance and feel. It only reports and never edits code. |
+| `harmony-checker` | Measures alignment, symmetry, spacing, and consistency in your running web, iOS, or desktop UI, against its own scale or a mockup, and reports pixel-level deviations plus labeled judgments on balance and feel. It only reports and never edits code. |
 
 `real-user`, `acceptance-tester`, `responsive-checker`, and `harmony-checker` need a browser tool. On Claude, that is the Playwright plugin. On Codex,
 it is the `playwright` MCP server in `codex/config.toml`, which is the official
 `@playwright/mcp` with a pinned version, runs locally over stdio, and uses an
-isolated browser profile.
+isolated browser profile. To check a desktop app, `harmony-checker` uses computer use and asks for
+access to that app first; without it, the check is reported as blocked.
 
 `product-manager` reads `docs/`, where superpowers writes its specs and plans. On Claude
 it has no shell or edit tools, so it cannot change files. Codex has no per-agent
