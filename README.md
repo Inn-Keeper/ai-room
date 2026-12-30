@@ -164,6 +164,7 @@ curl -fsSL --create-dirs -o .codex/agents/real-user.toml \
 | `get-styled` | CSS architecture, responsive, and cross-browser audit |
 | `design-final-touches` | Final visual and accessibility polish before release |
 | `evaluate-product` | Product review of user journeys, flow, and feel |
+| `game-mechanics` | Find what makes a game feel flat or unfair, recommend one to three mechanics, and build the ones you approve |
 | `press-pitch-review` | Review of press releases, EPKs, and band bios as a journalist or booker reads them |
 | `get-seo-right` | Technical and on-page SEO audit: crawl, index, metadata, rendering, structured data, links |
 | `web-vitals` | Measure Core Web Vitals (LCP, INP, CLS) with Lighthouse lab runs and real-user CrUX data |

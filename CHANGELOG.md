@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add the `game-mechanics` skill: finds what makes a game feel flat or unfair, recommends one to three of 20 mechanics with starting numbers, and builds the ones you approve.
 - Add the `harmony-checker` agent: measures alignment, symmetry, spacing, and visual consistency in a running web, iOS, or desktop UI (desktop apps only with your permission), compares it with a mockup if given, and reports deviations. `review-gate` calls it for new or restyled screens. Report only.
 - Add the `tool-check` skill: identifies a project's stack and reports whether its lint, type-check, format, and test tools are installed, configured, and working. Report only.
 - Add the `repo-polish` skill: audits a GitHub repo's README, banner, badges, metadata, license, version, and releases, then applies the fixes you approve.

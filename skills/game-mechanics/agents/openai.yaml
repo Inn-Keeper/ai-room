@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Mechanics"
+  short_description: "Find what a game lacks and add the mechanic that fits"
+  default_prompt: "Use $game-mechanics to find what this game is missing, recommend one to three mechanics with starting numbers, and build only the ones I approve."
