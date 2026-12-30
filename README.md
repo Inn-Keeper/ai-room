@@ -192,6 +192,7 @@ the model; "you are a senior architect" barely does.
 | Agent | What it does |
 |---|---|
 | `real-user` | Walks through your running app as a persona and reports usability friction. It only reports and never edits code. |
+| `reviewer` | Independently reviews a supplied diff and intent using the `x-ray` checklist when available. Reports regressions, missing evidence and a verdict. Read-only. |
 | `product-manager` | Knows the project's requirements and value from `docs/` (superpowers specs and plans). Decides what to build, checks work against requirements, and writes acceptance criteria. Read-only. |
 | `acceptance-tester` | Checks your running app against a list of acceptance criteria through the UI and returns pass/fail per criterion with evidence. It only reports and never edits code. |
 | `responsive-checker` | Checks your web app, mobile web (Playwright and Safari in the iOS Simulator), and iOS app if present across screen sizes, and reports layout defects with screenshots. It only reports and never edits code. |
